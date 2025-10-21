@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<application xmlns="http://jadex.sourceforge.net/jadex-app"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="http://jadex.sourceforge.net/jadex-app 
+             http://jadex.sourceforge.net/jadex-app-2.0.xsd"
+             name="AIDetector" version="1.0">
+    
+    <imports>
+        <import>com.aidetector.agent.*</import>
+        <import>com.aidetector.service.*</import>
+        <import>com.aidetector.model.*</import>
+        <import>com.aidetector.analyzer.*</import>
+        <import>com.aidetector.util.*</import>
+    </imports>
+    
+    <arguments>
+        <clock>jadex.extension.envsupport.clock.ContinuousClock</clock>
+        <logging>true</logging>
+        <guitimeout>0</guitimeout>
+        <defaulttimeout>30000</defaulttimeout>
+    </arguments>
+    
+    <platform>
+        <awareness>
+            <remote>true</remote>
+        </awareness>
+        
+        <components>
+            <component class="jadex.platform.service.message.transport.TransportAgent">
+                <arguments>
+                    <transport_plugins>
+                        [http://jadex.sourceforge.net/jadex-transport-http,
+                         http://jadex.sourceforge.net/jadex-transport-tcp]
+                    </transport_plugins>
+                </arguments>
+            </component>
+            
+            <component class="jadex.platform.service.registryv2.AgentRegistryAgent"/>
+            <component class="jadex.platform.service.simulation.SimulationAgent"/>
+        </components>
+    </platform>
+    
+    <agents>
+        <agent name="AIDetector" type="AgentDetector">
+            <arguments>
+                <webport>8080</webport>
+                <maxfilesize>52428800</maxfilesize>
+            </arguments>
+        </agent>
+        
+        <agent name="WebInterface" type="WebInterfaceAgent">
+            <arguments>
+                <detector_ref>AIDetector</detector_ref>
+            </arguments>
+        </agent>
+    </agents>
+    
+    <configurations>
+        <configuration name="default">
+            <components>
+                <component file="AIDetector.agent.xml"/>
+                <component file="WebInterface.agent.xml"/>
+            </components>
+        </configuration>
+        
+        <configuration name="standalone">
+            <components>
+                <component file="AIDetector.agent.xml"/>
+            </components>
+        </configuration>
+    </configurations>
+    
+</application>

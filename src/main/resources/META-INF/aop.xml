@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aspectj>
+    <weaver options="-verbose -showWeaveInfo">
+        <!-- Incluir apenas nosso pacote -->
+        <include within="com.aidetector..*"/>
+        <include within="jadex..*"/>
+        
+        <!-- Excluir pacotes desnecessários -->
+        <exclude within="*..*Test*"/>
+        <exclude within="*..*Mock*"/>
+    </weaver>
+    
+    <aspects>
+        <!-- Definir aspectos se necessário no futuro -->
+    </aspects>
+</aspectj>
